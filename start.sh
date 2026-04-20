@@ -14,17 +14,17 @@ clean_files() {
 }
  
  
-disk_format() {
-        fdisk /dev/vda <<EOF
-d
-n
-p
-1
+# disk_format() {
+#         fdisk /dev/vda <<EOF
+# d
+# n
+# p
+# 1
  
  
-w
-EOF
-}
+# w
+# EOF
+# }
  
 # resize_fs() {
 # partx -u /dev/vda
