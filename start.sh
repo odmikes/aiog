@@ -26,9 +26,14 @@ w
 EOF
 }
  
+# resize_fs() {
+# partx -u /dev/vda
+# resize2fs /dev/vda1
+# }
 resize_fs() {
-partx -u /dev/vda
-resize2fs /dev/vda1
+    pvresize $(pvs --noheadings -o pv_name | head -n1)
+    lvextend -l +100%FREE $(lvs --noheadings -o lv_path | head -n1)
+    resize2fs $(lvs --noheadings -o lv_path | head -n1)
 }
  
 network_configure() {
